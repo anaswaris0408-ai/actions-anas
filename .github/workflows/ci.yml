@@ -1,0 +1,26 @@
+name: Todo Frontend CI
+on:
+  push:
+    branches: [ "anas/docker" ]
+  pull_request:
+    branches: [ "anas/docker" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      -name: Checkout code
+       uses: actions/checkout@v4
+
+      -name: setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: 24
+
+      -name: Install dependencies
+      working-directory: ./frontend
+      run: npm ci
+
+      -name: Build frontend
+      working-directory: ./frontend
+      run: npm run build
