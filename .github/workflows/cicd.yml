@@ -30,6 +30,28 @@ jobs:
   backend-ci:
     runs-on: ubuntu-latest
 
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: todo_app
+          POSTGRES_USER: todo_app
+          POSTGRES_PASSWORD: ci_test_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U todo_app -d todo_app"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      DB_HOST: localhost
+      DB_PORT: 5432
+      DB_NAME: todo_app
+      DB_USERNAME: todo_app
+      DB_PASSWORD: ci_test_password
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
