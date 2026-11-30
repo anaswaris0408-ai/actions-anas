@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - actions-assignment
     paths:
       - 'backend/**'
       - '.github/workflows/backend-cicd.yaml'
