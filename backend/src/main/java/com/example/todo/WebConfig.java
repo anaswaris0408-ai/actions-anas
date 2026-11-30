@@ -11,7 +11,7 @@ public class WebConfig implements WebMvcConfigurer {
         registry.addMapping("/api/**")
                 .allowedOrigins(
     "http://localhost:5173",
-    "https://your-frontend.vercel.app"
+    "https://todo-frontend-theta-rust.vercel.app/"
 )
                 .allowedMethods("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS")
                 .allowedHeaders("Content-Type")
