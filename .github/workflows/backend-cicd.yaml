@@ -23,6 +23,21 @@ jobs:
     name: Backend Build and Validation
     runs-on: ubuntu-latest
 
+        services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: todo_app
+          POSTGRES_USER: todo_app
+          POSTGRES_PASSWORD: todo_local_password
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U todo_app -d todo_app"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -36,6 +51,12 @@ jobs:
 
       - name: build and test backend
         working-directory: backend
+        env:
+          DB_HOST: localhost
+          DB_PORT: 5433
+          DB_NAME: todo_app
+          DB_USERNAME: todo_app
+          DB_PASSWORD: todo_local_password
         run: mvn clean verify
 
       - name: Build Docker image
